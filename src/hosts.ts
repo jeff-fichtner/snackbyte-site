@@ -20,10 +20,13 @@ const SERVED_HOSTS = new Set([
   '[::1]',
 ]);
 
-/** Whether the site serves this host name (as Express gives it: no port, any case). */
+/**
+ * Whether the site serves this host name (as Express gives it: no port, any case). A fully
+ * qualified name, with its trailing dot, is the same name.
+ */
 export function servesHost(hostname: string | undefined): boolean {
   if (!hostname) return false;
-  return SERVED_HOSTS.has(hostname.toLowerCase());
+  return SERVED_HOSTS.has(hostname.toLowerCase().replace(/\.$/, ''));
 }
 
 /**

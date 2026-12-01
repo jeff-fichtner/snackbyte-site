@@ -79,9 +79,15 @@ describe('a host the site serves', () => {
     });
   }
 
-  it('reads the name in any case, and with a port', async () => {
+  it('reads the name in any case, with a port, and fully qualified', async () => {
     const app = createApp();
-    for (const host of ['SnackByte.IO', 'snackbyte.io:443', 'localhost:8080']) {
+    for (const host of [
+      'SnackByte.IO',
+      'snackbyte.io:443',
+      'localhost:8080',
+      'snackbyte.io.',
+      'www.snackbyte.io.',
+    ]) {
       const res = await request(app).get('/').set('Host', host);
       expect(res.status, host).toBe(200);
     }
