@@ -172,7 +172,10 @@ describe('the privacy policy', () => {
   it('says what an app keeps as a limit, and that an app keeping more is named', () => {
     const keeps = /^## What an app keeps$([\s\S]*?)(?=^## )/m.exec(source('privacy'))?.[1] ?? '';
     expect(keeps).toMatch(/ends within 30 days/);
-    expect(keeps).toMatch(/the name your latest sign-in gave, to show who you are/);
+    expect(keeps).toMatch(
+      /the name your latest sign-in gave, so the people who manage the app's access list can see who is on it/,
+    );
+    expect(keeps).toMatch(/owner and admins see the names on its list/);
     expect(keeps).toMatch(/choices you make in the app/);
     expect(keeps).toMatch(/no tracking and no analytics/);
     expect(keeps).toMatch(/no one else receives it/);
