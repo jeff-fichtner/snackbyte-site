@@ -51,12 +51,13 @@ something new. A personal, Internal or Testing app never needs it.
 | 8. is used by children or students                                               | usually the organisation's policy; perhaps an age line in the terms         |
 
 An app that signs in through nod and keeps nothing beyond the policy's "What an app keeps" (a
-session within 30 days, a sign-in for minutes, an access list entry with a role, what the person
-may see, when they were added, and their email until they first sign in, a record under the
-snackbyte id of first and last sign-in, the name the sign-in gave and choices made in the app,
-sign-in cookies only, request logs for 30 days, all in Google Cloud, the access list and its names
-seen by the app's owner and admins alone) needs no change to the policy; the check records it under
-Checked. An app that keeps more gets a section of its own.
+session within 30 days, a sign-in for minutes, an access list entry with the snackbyte id, a role,
+what the person may see, when they were added and first signed in, and until then their email, a
+record under the snackbyte id of first and last sign-in, the name the sign-in gave and choices made
+in the app, both deleted when the person is taken off the list, sign-in cookies only, logs of
+requests, sign-ins, choices and list changes for 30 days, all in Google Cloud, the access list and
+its names seen by the app's owner and admins alone) needs no change to the policy; the check
+records it under Checked. An app that keeps more gets a section of its own.
 
 If a row applies, file a request here (`ops request snackbyte-site "…"`) naming the row and the
 facts, before the app is public or the change ships. The page changes first; the policy promises
@@ -96,6 +97,8 @@ so.
 - **2027-01-02, Concourse's access list: covered by "What an app keeps", which this check widened;
   not named.** Since 2026-11-04 admins change the list on a settings page, so it is no longer the
   owner's own entries, the ground on which the 2026-10-30 check left it out. An entry holds the
-  person's role, the clients they may see, when they were added, and the email they were added with
-  until their first sign-in. The section now says so, for any app, and "Where it is kept, and who
-  sees it" names the owner and admins too.
+  person's snackbyte id, role, the clients they may see, when they were added and when they first
+  signed in, and until they sign in the email they were added with. It is deleted, with the record
+  of them, when they are taken off the list. Changes to it are logged by snackbyte id. The section
+  now says all of this, for any app, and "Where it is kept, and who sees it" names the owner and
+  admins too.

@@ -194,8 +194,27 @@ describe('the privacy policy', () => {
   it('says what an access list holds about a person, the email only until they sign in', () => {
     const keeps = section('What an app keeps');
     expect(keeps).toMatch(/Your entry on its access list,/);
-    expect(keeps).toMatch(/your role, what you may see in the app, and when you were added/);
-    expect(keeps).toMatch(/email address you were added with, until you first sign in/);
+    expect(keeps).toMatch(
+      /your snackbyte id, your role, what you may see in the app, when you were added and when you first signed in/,
+    );
+    expect(keeps).toMatch(/Until you sign in, it holds the email address you were added with/);
+  });
+
+  it('says when an access list entry and the record of a person end', () => {
+    expect(section('What an app keeps')).toMatch(/until you are taken off the list, then deleted/);
+  });
+
+  it('says what an app logs beyond each request, and for how long', () => {
+    expect(section('What an app keeps')).toMatch(
+      /each sign-in, each choice you make and each change to the access list, by snackbyte id\. Google Cloud deletes those logs after 30 days/,
+    );
+  });
+
+  it('places in Cloud SQL only what signing in keeps, not what an app keeps', () => {
+    expect(section('Where it is kept, and who sees it')).toMatch(
+      /What we keep to sign you in is held in Google Cloud, in Cloud SQL/,
+    );
+    expect(section('What an app keeps')).not.toMatch(/Cloud SQL/);
   });
 
   it('opens what an app keeps with every reason the list below it needs', () => {
