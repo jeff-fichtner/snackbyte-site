@@ -1,6 +1,6 @@
 # Privacy policy
 
-Last changed November 5, 2026.
+Last changed January 2, 2027.
 
 snackbyte is Snackbyte LLC, a California limited liability company. This policy covers this site, its short links at go.snackbyte.io, and the snackbyte products you sign in to with Google. It says what we keep, why, for how long, and who sees it.
 
@@ -57,21 +57,24 @@ When you sign in to an app, it receives your snackbyte id, never your Google id,
 
 ## What an app keeps
 
-An app you sign in to keeps only what it needs to let you in and keep you signed in:
+An app you sign in to keeps only what it needs to let you in, keep you signed in, show who is on its list, and remember the choices you make in it:
 
 - **Your session,** under your snackbyte id, with the tokens nod gave it. A session ends within 30 days, and is deleted with its tokens.
 - **A sign-in,** while it happens or after the app turns it away, for minutes.
-- **A record of you,** under your snackbyte id: when you first signed in, and when you last did.
+- **Your entry on its access list,** if it has one: your snackbyte id, your role, what you may see in the app, when you were added and when you first signed in. Until you sign in, it holds the email address you were added with instead of your id.
+- **A record of you,** under your snackbyte id: when you first signed in, and when you last did; the name your latest sign-in gave, so the people who manage the app's access list can see who is on it; and choices you make in the app, such as its colour theme.
 
-It sets only the cookies that keep you signed in and carry a sign-in while it happens, and runs no tracking and no analytics. Its server logs each request, as this site's does, and Google Cloud deletes those logs after 30 days. All of it is held in Google Cloud, in the United States, and no one else receives it.
+Your entry and the record of you are kept until you are taken off the list, then deleted.
+
+An app sets only the cookies that keep you signed in and carry a sign-in while it happens, and runs no tracking and no analytics. Its server logs each request, as this site's does, and notes each sign-in, each choice you make and each change to the access list, by snackbyte id. Google Cloud deletes those logs after 30 days. All of it is held in Google Cloud, in the United States. The app's owner and admins see its access list, with the names on it, and no one else receives it.
 
 An app that keeps more than this has a section of its own on this page.
 
 ## Where it is kept, and who sees it
 
-It is held in Google Cloud, in Cloud SQL, in the us-central1 region of the United States. Provider credentials, signing keys and cookie keys are encrypted with Google Cloud Key Management Service.
+What we keep to sign you in is held in Google Cloud, in Cloud SQL, in the us-central1 region of the United States. Provider credentials, signing keys and cookie keys are encrypted with Google Cloud Key Management Service.
 
-The app you sign in to receives what is listed above, and Google Cloud holds all of it for us. No one else receives it.
+The app you sign in to receives what is listed above, and its owner and admins see its access list, with the names on it. Google Cloud holds all of it for us. No one else receives it.
 
 ## What you can ask
 
