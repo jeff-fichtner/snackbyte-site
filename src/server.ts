@@ -4,12 +4,14 @@ import { resolve } from 'node:path';
 import { PORT } from './config.js';
 import { registerRoutes } from './routes/index.js';
 
-// The built frontend always lives in dist/ at the app root, regardless of whether
-// this file runs from source (dev) or compiled (prod), so resolve it from the
-// working directory rather than this file's location.
-const distDir = resolve(process.cwd(), 'dist');
+/**
+ * The built web app, and the only folder files are served from: `public/` in the folder the server
+ * runs from, whether this file runs from source (dev) or compiled (prod). The compiled server is in
+ * `dist/` beside it, so no address reaches it.
+ */
+const webRoot = resolve(process.cwd(), 'public');
 
-/** Builds the Express app that serves the built frontend from dist/. */
+/** Builds the Express app that serves the built web app from public/. */
 export function createApp(): Express {
   const app = express();
 
@@ -38,18 +40,18 @@ export function createApp(): Express {
   // a 301 to the slashed one, so both forms are served here, directly.
   for (const name of ['privacy', 'terms']) {
     app.get([`/${name}`, `/${name}/`], (_req, res) => {
-      res.sendFile(`${name}/index.html`, { root: distDir });
+      res.sendFile(`${name}/index.html`, { root: webRoot });
     });
   }
 
-  app.use(express.static(distDir));
+  app.use(express.static(webRoot));
 
   // Anything not served above does not exist. This site has no client-side routing, so
   // answering a miss with the homepage would tell a visitor nothing and would let a
   // search engine index unlimited duplicates of it. Express 5 requires a named wildcard
   // rather than a bare "*".
   app.get('/*splat', (_req, res) => {
-    res.status(404).sendFile('404.html', { root: distDir });
+    res.status(404).sendFile('404.html', { root: webRoot });
   });
 
   return app;

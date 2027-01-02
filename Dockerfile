@@ -34,8 +34,10 @@ ENV NODE_ENV=production
 COPY package*.json ./
 RUN npm ci --omit=dev
 
-# Ship only the built artifact — compiled server + built frontend — never source.
+# Ship only built output, never source: the compiled server, and the web build it serves from
+# public/.
 COPY --from=build /app/dist ./dist
+COPY --from=build /app/public ./public
 
 # Cloud Run provides PORT; default to 8080 locally.
 ENV PORT=8080

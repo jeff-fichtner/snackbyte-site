@@ -20,11 +20,11 @@ globalThis.__IS_PRODUCTION__ = (process.env.APP_IS_PRODUCTION ?? 'true') !== 'fa
 
 const { entries, renderEntry } = await import('../src/web/prerender.ts');
 
-const distDir = fileURLToPath(new URL('../dist', import.meta.url));
+const webRoot = fileURLToPath(new URL('../public', import.meta.url));
 const PLACEHOLDER = '<!--app-html-->';
 
 for (const entry of entries) {
-  const file = `${distDir}/${entry.html}`;
+  const file = `${webRoot}/${entry.html}`;
   const template = await readFile(file, 'utf8');
   const markup = renderEntry(entry);
 

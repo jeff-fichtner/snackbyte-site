@@ -26,8 +26,8 @@ src/web/public/work/playhouse-395/
    outside that directory, it is a change to the site and belongs to whoever owns
    the site — raise it, don't reach in.
 2. **Pages are complete, standalone HTML documents** with no build step and no
-   imports from the app. They are copied verbatim into `dist/` by Vite, so what
-   you write is what ships.
+   imports from the app. They are copied verbatim into the built `public/` by Vite, so
+   what you write is what ships.
 3. **Link the page kit, and no other stylesheet:**
    `<link rel="stylesheet" href="/kit/page.css">`. It carries the faces, the
    palette, the type scale and the components below.

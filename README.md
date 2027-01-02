@@ -21,7 +21,7 @@ plain config with no secret, so `npm run dev` needs no `op run` (see
 
 ```bash
 npm run dev          # dev server
-npm run build        # build the distribution into dist/
+npm run build        # build the web app into public/ and the server into dist/
 npm run start        # run the built server
 npm run lint         # ESLint
 npm run format       # Prettier (write)
@@ -46,8 +46,8 @@ scripts stop at startup and name the unresolved variable.
 
 Production and staging never read an env file. The server does not load `.env` (only
 the dev and build scripts do), `.dockerignore` keeps every `.env*` out of the image
-build, and the image's runtime stage copies only `dist/`. The Cloud Run services run on
-the environment `cloudbuild.yaml` sets at deploy.
+build, and the image's runtime stage copies only `dist/` and `public/`. The Cloud Run
+services run on the environment `cloudbuild.yaml` sets at deploy.
 
 ## Rendering
 

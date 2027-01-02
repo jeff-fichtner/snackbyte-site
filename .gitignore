@@ -3,8 +3,9 @@ node_modules/
 .pnp
 .pnp.js
 
-# Build output
+# Build output: the compiled server, and the web build at the root (src/web/public/ is source)
 dist/
+/public/
 build/
 *.tsbuildinfo
 

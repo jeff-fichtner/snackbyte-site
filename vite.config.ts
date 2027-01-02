@@ -7,7 +7,8 @@ import { PORT } from './src/config';
 import { fillHead } from './src/web/head';
 
 const webRoot = fileURLToPath(new URL('./src/web', import.meta.url));
-const distDir = fileURLToPath(new URL('./dist', import.meta.url));
+// The web build, which the server serves whole. The compiled server goes to dist/, outside it.
+const outDir = fileURLToPath(new URL('./public', import.meta.url));
 
 // Version constants baked into the frontend bundle at build time (so server-render and
 // client-hydration see identical values — no live values, no hydration mismatch). The version
@@ -46,7 +47,7 @@ export default defineConfig({
     proxy: { '/api': `http://localhost:${PORT}` },
   },
   build: {
-    outDir: distDir,
+    outDir,
     emptyOutDir: true,
     rollupOptions: {
       // Both pages are real HTML documents; each needs its own entry so Vite emits a
@@ -65,7 +66,7 @@ export default defineConfig({
     include: ['tests/app/**/*.test.ts', 'tests/app/**/*.test.tsx'],
     root: fileURLToPath(new URL('.', import.meta.url)),
     globals: true,
-    // Integration tests build into the shared dist/ and bind fixed ports, so test
+    // Integration tests build into the shared public/ and dist/ and bind fixed ports, so test
     // files must run serially rather than in parallel.
     fileParallelism: false,
   },
