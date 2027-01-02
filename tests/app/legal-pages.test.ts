@@ -125,6 +125,15 @@ function holdsTheVoice(name: string) {
   });
 }
 
+/** The words of one section of the policy, from its heading to the next. */
+function section(heading: string): string {
+  const words = source('privacy')
+    .split(/^## /m)
+    .find((part) => part.startsWith(`${heading}\n`));
+  if (!words) throw new Error(`the privacy policy has no section "${heading}"`);
+  return words;
+}
+
 describe('the privacy policy', () => {
   const text = prose(source('privacy'));
   holdsTheVoice('privacy');
@@ -170,16 +179,36 @@ describe('the privacy policy', () => {
   });
 
   it('says what an app keeps as a limit, and that an app keeping more is named', () => {
-    const keeps = /^## What an app keeps$([\s\S]*?)(?=^## )/m.exec(source('privacy'))?.[1] ?? '';
+    const keeps = section('What an app keeps');
     expect(keeps).toMatch(/ends within 30 days/);
     expect(keeps).toMatch(
       /the name your latest sign-in gave, so the people who manage the app's access list can see who is on it/,
     );
-    expect(keeps).toMatch(/owner and admins see the names on its list/);
+    expect(keeps).toMatch(/owner and admins see its access list, with the names on it/);
     expect(keeps).toMatch(/choices you make in the app/);
     expect(keeps).toMatch(/no tracking and no analytics/);
     expect(keeps).toMatch(/no one else receives it/);
     expect(keeps).toMatch(/keeps more than this has a section of its own/);
+  });
+
+  it('says what an access list holds about a person, the email only until they sign in', () => {
+    const keeps = section('What an app keeps');
+    expect(keeps).toMatch(/Your entry on its access list,/);
+    expect(keeps).toMatch(/your role, what you may see in the app, and when you were added/);
+    expect(keeps).toMatch(/email address you were added with, until you first sign in/);
+  });
+
+  it('opens what an app keeps with every reason the list below it needs', () => {
+    expect(section('What an app keeps')).toMatch(
+      /let you in, keep you signed in, show who is on its list, and remember the choices you make in it:/,
+    );
+  });
+
+  it('gives one answer on who sees what is kept, wherever it says so', () => {
+    for (const heading of ['What an app keeps', 'Where it is kept, and who sees it']) {
+      expect(section(heading), heading).toMatch(/owner and admins see/);
+      expect(section(heading), heading).toMatch(/no one else receives it/i);
+    }
   });
 });
 
