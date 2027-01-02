@@ -1,23 +1,13 @@
 // @vitest-environment node
 import { describe, it, expect, beforeAll } from 'vitest';
-import { execFileSync } from 'node:child_process';
-import { existsSync } from 'node:fs';
-import { fileURLToPath } from 'node:url';
 import request from 'supertest';
 import { color } from '@snackbyte/brand';
 import { createApp } from '../../src/server.js';
+import { BUILD_TIMEOUT_MS, ensureBuilt } from '../support/build.js';
 
 // Smoke test for a server app: the built frontend is served and the API responds.
 // Use this as a pattern for testing your own routes.
-const distIndex = fileURLToPath(new URL('../../dist/index.html', import.meta.url));
-// A dist/ built before the legal pages existed has an index but no /privacy; build again.
-const distPrivacy = fileURLToPath(new URL('../../dist/privacy/index.html', import.meta.url));
-
-beforeAll(() => {
-  if (!existsSync(distIndex) || !existsSync(distPrivacy)) {
-    execFileSync('node', ['scripts/build.mjs'], { stdio: 'ignore' });
-  }
-});
+beforeAll(ensureBuilt, BUILD_TIMEOUT_MS);
 
 describe('app serves', () => {
   it('serves the built frontend', async () => {

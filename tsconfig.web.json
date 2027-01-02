@@ -6,5 +6,5 @@
     "jsx": "react-jsx"
   },
   "include": ["src/web/**/*.ts", "src/web/**/*.tsx", "tests/**/*.tsx"],
-  "exclude": ["node_modules", "dist"]
+  "exclude": ["node_modules", "dist", "public"]
 }

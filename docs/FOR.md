@@ -13,7 +13,7 @@ look like snackbyte because they link the page kit.
 1. **One folder per page**, at `for/<name>/<page>/index.html`, with any script it needs
    beside it. `<name>` is the person's first name, lowercase. There is no index page at
    `/for/` or `/for/<name>/`; both answer 404, so nobody can browse who has a page.
-2. **Standalone HTML**, copied verbatim into `dist/`: no build step, no import from `src/`.
+2. **Standalone HTML**, copied verbatim into the built `public/`: no build step, no import from `src/`.
 3. **The look comes from the page kit, `/kit/page.css`**, which
    `scripts/copy-brand-assets.mjs` writes at build: the brand's font, tokens and base rules
    from `@snackbyte/brand`, then the site's components from `src/web/kit/page.css`. Link it
